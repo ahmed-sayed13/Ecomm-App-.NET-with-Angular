@@ -1,9 +1,12 @@
 ﻿using Ecomm.Core.Interfaces;
+using Ecomm.Core.Services;
 using Ecomm.Infrasttucture.Data;
 using Ecomm.Infrasttucture.Repositras;
+using Ecomm.Infrasttucture.Repositras.Service;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Options;
 using System;
 using System.Collections.Generic;
@@ -26,6 +29,10 @@ namespace Ecomm.Infrasttucture
             //services.AddScoped<IProductRepositray, ProductRepositray>();
             //services.AddScoped<IPhotoRepositray, PhotoRepositray>();
             services.AddScoped<IUnitOfWork, UnitOfWork>();
+            services.AddSingleton<IImageManagementService, ImageManagementService>();
+            services.AddSingleton<IFileProvider>(
+                   new PhysicalFileProvider(Path.Combine(Directory.GetCurrentDirectory(), "wwwroot")));
+
             services.AddDbContext<ApplicationDbContext>(Options =>
              Options.UseSqlServer(
                 configuration.GetConnectionString("EcommDatabase")));
